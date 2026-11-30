@@ -1,0 +1,96 @@
+# reBot, smoke LoRA trained on the 2026-11-26 sim demos (60 steps; pipeline check only).
+# Same as robot_rebot_ft.yaml except the VLM endpoint/adapter and no FWD/BACK swap.
+#
+#   sim bench:     ... --robot-config configs/robot_rebot_ft.yaml --mock-robot --mock-cameras --no-show
+#   camera check:  ... --mock-robot            (real cameras, simulated arm; nothing enabled)
+#   real arm:      ... (no --mock-* flag), from a terminal; the session does a read-only
+#                  preflight and enables only after the operator types ENABLE.
+#                  It parks on the table before disabling (core/rebot/rebot_session.py).
+#
+hardware: rebot
+primitives_config: configs/primitives_rebot.yaml
+
+task: "Pick up the blue cube and place it on the red square"
+vlm_backend: qwen3_5_2b
+max_steps: 80
+
+plugins:
+  auto_release: true
+  smooth: false          # the reBot robot object already ramps every move
+  dagger: false          # needs a session with get_camera_frames (not implemented)
+  subgoal: false
+  proprioception: false
+  recovery: false
+  variable_step: false
+  view_select: false
+  mem_text: false
+  action_chunk: false
+  coords: false
+  mcq: false
+  deepplan: false
+  rotation: false
+  video_ref: false
+  affordance: false
+
+vlm:
+  base_url: http://localhost:18432/v1
+
+vlm_backends:
+  qwen3_5_2b:
+    provider: vllm
+    model: rebot_sim_smoke
+    max_tokens: 256
+    reasoning_cot: false
+    # Trained on reBot sim demos labelled with the EXECUTED token: no swap.
+    execution_token_swap: []
+    chat_template_kwargs:
+      enable_thinking: false
+
+robot:
+  use_mock_robot: false     # select with --mock-robot / --mock-cameras
+  use_mock_cameras: false
+  settle_steps: 1
+  settle_dt_s: 0.0
+  gripper_settle_s: 6.0
+  gripper_min_settle_s: 0.3
+  motion_timeout_s: 15.0
+  begin_lift_m: 0.08
+  motion:
+    arm_deg_s: 10.0
+    gripper_deg_s: 40.0
+  sim_world:
+    cube_xy: [0.34, 0.06]
+    target_xy: [0.30, -0.10]
+  real:
+    port: /dev/CONFIGURE_REBOT_PORT
+    adapter_serial: "CONFIGURE_ADAPTER_SERIAL"
+    # Mac copy of the Box2AI SDK used by the cAP keyboard teleop (unchanged), and the
+    # read-only feedback helper.
+    sdk_dirs:
+      - /path/to/rebot-sdk/examples
+      - /path/to/rebot-sdk/helpers
+  cameras:
+    # AVFoundation Unique IDs (re-read 2026-11-27 after re-plugging). A USB ID
+    # changes when the camera moves to another port; the error lists what is present.
+    wrist: {unique_id: "CONFIGURE_WRIST_CAMERA", width: 1920, height: 1080, rotate_deg: 0}
+    agentview: {unique_id: "CONFIGURE_SCENE_CAMERA", width: 1280, height: 720, rotate_deg: 0}
+
+is_ego: true
+motion_frame: wrist
+
+# Grasp-centre height floor. Table top is +8.3 mm in the base frame; at the begin pitch the
+# fingertips reach 13.5-15.5 mm below the grasp centre (arm model, placement grid), so
+# 30 mm leaves them 6-8 mm above the table and still on the lower half of a 2 cm cube.
+# 20 mm put them 2-3 mm into the table: the gripper scraped and was pushed off (2026-11-28).
+enable_z_floor: true
+z_floor_m: 0.030
+empty_width_m: 0.005
+open_width_m: 0.06       # same as the real configs; the sim open hand reads 74 mm
+gripper_close_threshold_m: 0.06
+gripper_color: ""
+high_above_table_m: 0.15
+coarse_step_m: 0.04
+fine_step_m: 0.02
+up_step_m: 0.02
+action_chunk_step_num: 3
+mem_text_len: 5

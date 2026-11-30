@@ -1,0 +1,12 @@
+{
+  "attempts": 64,
+  "train": 50,
+  "eval": 10,
+  "failed": 4,
+  "success_rate": 0.9375,
+  "failure_reasons": {
+    "step_limit": 2,
+    "grasp_missed": 2
+  },
+  "training_samples": 1351
+}

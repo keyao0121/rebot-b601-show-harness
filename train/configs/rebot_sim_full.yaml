@@ -1,0 +1,75 @@
+# reBot sim full run, from rebot_sim_smoke.yaml: fresh LoRA on Qwen3.5-2B, the 50 sim demo
+# rollouts (1,351 samples), 30 epochs = ~1,267 optimizer steps at eff_bs 32.
+#   LF_VENV=/path/to/llamafactory-venv MODEL_PATH=<local Qwen3.5-2B> \
+#   CONFIG=train/configs/rebot_sim_full.yaml GPU=<free card> bash train/scripts/train.sh
+
+### model
+model_name_or_path: Qwen/Qwen3.5-2B    # local weights: pass MODEL_PATH=/path/to/weights
+image_max_pixels: 65536    # 256x256, matches the stored rollout resolution
+trust_remote_code: true
+flash_attn: fa2
+
+# Fused CE: skips the [batch x seq x 150k-vocab] logits tensor, where the step time went.
+# Dispatches on top-level model_type: a silent no-op for internvl / gemma4.
+enable_liger_kernel: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+freeze_vision_tower: true            # language side only
+freeze_multi_modal_projector: false
+
+disable_gradient_checkpointing: true
+
+### LoRA
+lora_rank: 64
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target: all
+
+### dataset
+# the name used by register_dataset.py (see LF's data/dataset_info.json)
+dataset: rebot_sim_20261126
+template: qwen3_5_nothink
+cutoff_len: 2048
+overwrite_cache: true      # LF's fingerprint only hashes path strings, so overwritten images go unnoticed
+preprocessing_num_workers: 16
+dataloader_num_workers: 8
+dataloader_persistent_workers: true
+dataloader_prefetch_factor: 4         # requires dataloader_num_workers > 0
+dataloader_pin_memory: true
+
+### output
+output_dir: saves/qwen3.5-2b/robot/rebot_sim_full_20261127    # relative -> train.sh pins it under train/
+logging_steps: 2
+save_steps: 200
+save_total_limit: 3
+plot_loss: true
+overwrite_output_dir: false
+save_only_model: false
+report_to: none
+# wandb project/entity come from WANDB_PROJECT / WANDB_ENTITY, passed by train.sh.
+# Upstream has no wandb_entity yaml key, and `project` here is transformers' Trackio
+# field, not the wandb project.
+run_name: qwen3.5-2b-robot-rebot_sim_full_20261127
+
+### train
+# eff_bs 32 = steps of samples/32 x epochs. On 2 GPUs use 16 x 1 x 2 to keep it at 32.
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-4
+num_train_epochs: 30.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+
+### distributed
+# One GPU: nothing for ZeRO to shard, so it is pure overhead. Multi-GPU, restore:
+# deepspeed: examples/deepspeed/ds_z2_config.json
+
+### reBot full run (2026-11-27)
+# Same data, LoRA and eff_bs as the smoke run (60 steps, loss 5.0 -> 0.23, undertrained);
+# runs the full 30 epochs. bs 8 x accum 4 needs one shared A6000 with >= 24 GiB free.
+seed: 42

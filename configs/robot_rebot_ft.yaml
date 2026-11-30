@@ -1,0 +1,106 @@
+# reBot B601-DM single arm, fine-tuned MVTOKEN model (scripts/run_real_mvtoken.py).
+#
+#   sim bench:     ... --robot-config configs/robot_rebot_ft.yaml --mock-robot --mock-cameras --no-show
+#   camera check:  ... --mock-robot            (real cameras, simulated arm; nothing enabled)
+#   real arm:      ... (no --mock-* flag), from a terminal; the session does a read-only
+#                  preflight and enables only after the operator types ENABLE.
+#                  It parks on the table before disabling (core/rebot/rebot_session.py).
+#
+hardware: rebot
+primitives_config: configs/primitives_rebot.yaml
+
+task: "Pick up the blue cube and place it on the green square"   # real bench (2026-11-27); sim demos used a red square
+vlm_backend: qwen3_5_2b
+max_steps: 80
+
+plugins:
+  auto_release: true
+  smooth: false          # the reBot robot object already ramps every move
+  dagger: false          # needs a session with get_camera_frames (not implemented)
+  subgoal: false
+  proprioception: false
+  recovery: false
+  variable_step: false
+  view_select: false
+  mem_text: false
+  action_chunk: false
+  coords: false
+  mcq: false
+  deepplan: false
+  rotation: false
+  video_ref: false
+  affordance: false
+
+vlm:
+  base_url: http://localhost:18431/v1
+
+vlm_backends:
+  qwen3_5_2b:
+    provider: vllm
+    model: qwen3_5_2b_showharness_ft
+    max_tokens: 256
+    reasoning_cot: false
+    # The released adapters read LEFT/RIGHT in the SCENE IMAGE (Franka: scene camera facing
+    # the robot, MV_LEFT = base -Y = image left) and FWD as toward that camera (AgileX
+    # episodes were rendered with FWD/BACK exchanged to match). The reBot Astra faces the
+    # robot from the front (2026-11-27), so FWD reads straight through, but
+    # primitives_rebot.yaml defines MV_LEFT as the ROBOT's left (+Y), which is image RIGHT.
+    # Checked on the bench frame: cube at image left (robot's right) -> MV_LEFT; the same
+    # frame mirrored -> MV_RIGHT. Hence LEFT/RIGHT are exchanged at execution.
+    # Re-check if the Astra moves behind the arm.
+    execution_token_swap: [MV_LEFT, MV_RIGHT]
+    chat_template_kwargs:
+      enable_thinking: false
+
+robot:
+  use_mock_robot: false     # select with --mock-robot / --mock-cameras
+  use_mock_cameras: false
+  settle_steps: 1
+  settle_dt_s: 0.0
+  gripper_settle_s: 6.0
+  gripper_min_settle_s: 0.3
+  motion_timeout_s: 15.0
+  begin_lift_m: 0.08
+  motion:
+    arm_deg_s: 10.0
+    gripper_deg_s: 40.0
+    # The real jaw is shut at about -18 deg (read -18.3 empty, 2026-11-27); closing toward 0
+    # only stalls the motor against itself. A 2 cm cube stops it near -52 deg, where the
+    # lead limit still gives the full squeeze.
+    close_jaw_deg: -14.0
+  sim_world:
+    cube_xy: [0.34, 0.06]
+    target_xy: [0.30, -0.10]
+  real:
+    port: /dev/CONFIGURE_REBOT_PORT
+    adapter_serial: "CONFIGURE_ADAPTER_SERIAL"
+    # Mac copy of the Box2AI SDK used by the cAP keyboard teleop (unchanged), and the
+    # read-only feedback helper.
+    sdk_dirs:
+      - /path/to/rebot-sdk/examples
+      - /path/to/rebot-sdk/helpers
+  cameras:
+    # AVFoundation Unique IDs (re-read 2026-11-27 after re-plugging). A USB ID
+    # changes when the camera moves to another port; the error lists what is present.
+    wrist: {unique_id: "CONFIGURE_WRIST_CAMERA", width: 1920, height: 1080, rotate_deg: 0}
+    agentview: {unique_id: "CONFIGURE_SCENE_CAMERA", width: 1280, height: 720, rotate_deg: 0}
+
+is_ego: true
+motion_frame: wrist
+
+# Grasp-centre height floor. Table top is +8.3 mm in the base frame; at the begin pitch the
+# fingertips reach 13.5-15.5 mm below the grasp centre (arm model, placement grid), so
+# 30 mm leaves them 6-8 mm above the table and still on the lower half of a 2 cm cube.
+# 20 mm put them 2-3 mm into the table: the gripper scraped and was pushed off (2026-11-28).
+enable_z_floor: true
+z_floor_m: 0.030
+empty_width_m: 0.013     # empty close reads 11.5-11.8 mm; the bench cube held at 15.0 mm (2026-11-27: 15 mm called it empty and reopened)
+open_width_m: 0.06       # bench open reads 68.5 mm; 0.074 counted an open hand as holding, so a grasp DONE with the hand open passed
+gripper_close_threshold_m: 0.06
+gripper_color: ""
+high_above_table_m: 0.15
+coarse_step_m: 0.04
+fine_step_m: 0.02
+up_step_m: 0.02
+action_chunk_step_num: 3
+mem_text_len: 5

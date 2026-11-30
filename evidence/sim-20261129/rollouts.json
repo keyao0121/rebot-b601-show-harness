@@ -1,0 +1,245 @@
+[
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: none\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_RIGHT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0000.png",
+      "train/pick_place/rollout_000/images/wrist/0000.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_RIGHT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0001.png",
+      "train/pick_place/rollout_000/images/wrist/0001.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_RIGHT, MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_RIGHT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0002.png",
+      "train/pick_place/rollout_000/images/wrist/0002.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_RIGHT, MV_RIGHT, MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_FWD",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0003.png",
+      "train/pick_place/rollout_000/images/wrist/0003.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_FWD, MV_RIGHT, MV_RIGHT, MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_RIGHT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0004.png",
+      "train/pick_place/rollout_000/images/wrist/0004.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_RIGHT, MV_FWD, MV_RIGHT, MV_RIGHT, MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_RIGHT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0005.png",
+      "train/pick_place/rollout_000/images/wrist/0005.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_RIGHT, MV_RIGHT, MV_FWD, MV_RIGHT, MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_FWD",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0006.png",
+      "train/pick_place/rollout_000/images/wrist/0006.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_FWD, MV_RIGHT, MV_RIGHT, MV_FWD, MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_DOWN",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0007.png",
+      "train/pick_place/rollout_000/images/wrist/0007.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_DOWN, MV_FWD, MV_RIGHT, MV_RIGHT, MV_FWD\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_DOWN",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0008.png",
+      "train/pick_place/rollout_000/images/wrist/0008.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_DOWN, MV_DOWN, MV_FWD, MV_RIGHT, MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_DOWN",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0009.png",
+      "train/pick_place/rollout_000/images/wrist/0009.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_DOWN, MV_DOWN, MV_DOWN, MV_FWD, MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "GRASP",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0010.png",
+      "train/pick_place/rollout_000/images/wrist/0010.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_DOWN, MV_DOWN, MV_DOWN, MV_FWD, MV_RIGHT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_UP",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0011.png",
+      "train/pick_place/rollout_000/images/wrist/0011.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_UP, MV_DOWN, MV_DOWN, MV_DOWN, MV_FWD\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_UP",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0012.png",
+      "train/pick_place/rollout_000/images/wrist/0012.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_UP, MV_UP, MV_DOWN, MV_DOWN, MV_DOWN\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0013.png",
+      "train/pick_place/rollout_000/images/wrist/0013.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_UP, MV_UP, MV_DOWN, MV_DOWN\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0014.png",
+      "train/pick_place/rollout_000/images/wrist/0014.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_UP, MV_UP, MV_DOWN\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0015.png",
+      "train/pick_place/rollout_000/images/wrist/0015.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_LEFT, MV_UP, MV_UP\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0016.png",
+      "train/pick_place/rollout_000/images/wrist/0016.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT, MV_UP\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0017.png",
+      "train/pick_place/rollout_000/images/wrist/0017.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0018.png",
+      "train/pick_place/rollout_000/images/wrist/0018.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0019.png",
+      "train/pick_place/rollout_000/images/wrist/0019.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0020.png",
+      "train/pick_place/rollout_000/images/wrist/0020.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0021.png",
+      "train/pick_place/rollout_000/images/wrist/0021.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0022.png",
+      "train/pick_place/rollout_000/images/wrist/0022.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_LEFT",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0023.png",
+      "train/pick_place/rollout_000/images/wrist/0023.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "MV_DOWN",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0024.png",
+      "train/pick_place/rollout_000/images/wrist/0024.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_DOWN, MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "RELEASE",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0025.png",
+      "train/pick_place/rollout_000/images/wrist/0025.png"
+    ]
+  },
+  {
+    "instruction": "<image><image>You are controlling a robot arm with two cameras:\n- Agentview: overhead view of the robot and workspace\n- Wristview: close-up view from the gripper\n\nTask: Pick up the blue cube and place it on the red square\nRecent moves, newest first: MV_DOWN, MV_LEFT, MV_LEFT, MV_LEFT, MV_LEFT\n\nOutput exactly one action token:\nMV_FWD, MV_BACK, MV_LEFT, MV_RIGHT, MV_UP, MV_DOWN, GRASP, RELEASE, DONE\n\nCheck both camera views and choose the next action:\n- Use AgentView to locate the target when it is not in wrist view\n- Use wrist view to fine-align when target is visible up close\n- GRASP when gripper fingers are aligned around the object\n- RELEASE when object is above the destination\n- DONE when the task is complete: the object is at its destination and the gripper is clear\n- Avoid repeating a direction that conflicts with the most recent move\n\nReturn the single token only, no punctuation, no explanation:",
+    "input": "",
+    "output": "DONE",
+    "images": [
+      "train/pick_place/rollout_000/images/agentview/0026.png",
+      "train/pick_place/rollout_000/images/wrist/0026.png"
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+Controller-prompt fragments owned by the proprioception plugin (see plugins/prompt_text.py
+for the [section] convention; {placeholders} are filled by plugin.py via str.replace).
+
+[block]
+The gripper is {gap_cm} cm above the table; {step_sizes}. {hint}
+
+[step_sizes_fine]
+each step moves ~{fine_cm} cm
+
+[step_sizes_coarse]
+each step moves ~{fine_cm} cm ({coarse_cm} cm)
+
+[hint_descend]
+If height > {high_cm} cm, MV_DOWN first.
+
+[hint_hover]
+Open gripper: it stays about {hover_cm} cm up while you align (MV_DOWN stops there); center the object between the fingers from this height, then GRASP lowers the open gripper to grasp height (a second GRASP closes).
+
+[hint_lowered]
+Your GRASP lowered the OPEN gripper to grasp height; it has not closed. In the wrist view the object must sit between the two finger pads, not beyond the fingertips and not under a finger: if it does, GRASP closes; otherwise MV_FWD/MV_BACK/MV_LEFT/MV_RIGHT fine-tune at this height, or MV_UP to realign from above.
+
+[hint_holding]
+Holding an object: lift until clear of the table; descend only to place.
+
+[descend_stall]
+Last MV_DOWN lowered {moved_cm} of {commanded_cm} cm -> already in contact, do NOT MV_DOWN again
+
+[gripper]
+- Proprioception: gripper width is {width_cm} cm{command_text}.

@@ -1,0 +1,2 @@
+{"attempt": 0, "split": "train", "path": "train/pick_place/rollout_000", "steps": 27, "failure_reason": null}
+{"attempt": 1, "split": "eval", "path": "eval/pick_place/rollout_000", "steps": 21, "failure_reason": null}

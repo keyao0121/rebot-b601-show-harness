@@ -1,0 +1,27 @@
+# Atomic-motion primitives for the reBot B601-DM single arm (Box2AI).
+#
+# Same schema as primitives_piper.yaml. The reBot runs CARTESIAN through
+# core.rebot.rebot_interface.ReBotRobot (IK on the MuJoCo model + rate-limited joint
+# streaming). Base frame: +X toward the work area, +Y to the arm's left (table marker 96
+# side, about y = +0.24 m), +Z up.
+#
+# With motion_frame: wrist (robot_rebot_ft.yaml) the vectors are read in the gripper's
+# HEADING frame: +X = where the gripper points (horizontal), +Y = its left, +Z = up.
+# The reBot's heading follows joint 1 (yaw_follows_base), so MV_FWD is "radially out".
+#
+# UNVERIFIED ON THE REAL ARM: the signs come from the model and the simulated bench.
+# Check each one with fine steps before an autonomous run.
+step_m: 0.02
+yaw_step_rad: 0.15
+
+atomic_primitives:
+  MV_FWD: [1.0, 0.0, 0.0]
+  MV_BACK: [-1.0, 0.0, 0.0]
+  MV_LEFT: [0.0, 1.0, 0.0]
+  MV_RIGHT: [0.0, -1.0, 0.0]
+  MV_UP: [0.0, 0.0, 1.0]
+  MV_DOWN: [0.0, 0.0, -1.0]
+  # Rotation is never offered on the reBot (hard-gated off in core/launch.py: J5/J6 have
+  # only +/-20-25 deg in the motor limits). The entries are required by the controller.
+  ROTATE_CW: 1.0
+  ROTATE_CCW: -1.0

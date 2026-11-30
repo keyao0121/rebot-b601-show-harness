@@ -1,0 +1,21 @@
+{
+  "attempt": 0,
+  "cube_xy": [
+    0.27532478384535847,
+    -0.10882231176899917
+  ],
+  "image_timing": "pre_action",
+  "prompt_version": "v3",
+  "renderer": "AppleSoftwareContext",
+  "rng_entropy": [
+    20261129,
+    0
+  ],
+  "seed": 20261129,
+  "source": "scripted_rebot_sim",
+  "target_xy": [
+    0.283661817439132,
+    0.11257993394341595
+  ],
+  "task_text": "Pick up the blue cube and place it on the red square"
+}

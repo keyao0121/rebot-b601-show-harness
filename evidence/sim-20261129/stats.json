@@ -1,0 +1,9 @@
+{
+  "attempts": 2,
+  "train": 1,
+  "eval": 1,
+  "failed": 0,
+  "success_rate": 1.0,
+  "failure_reasons": {},
+  "training_samples": 27
+}

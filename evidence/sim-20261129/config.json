@@ -1,0 +1,152 @@
+{
+  "seed": 20261129,
+  "train": 1,
+  "eval": 1,
+  "workers": 1,
+  "config": {
+    "hardware": "rebot",
+    "primitives_config": "configs/primitives_rebot.yaml",
+    "task": "Pick up the blue cube and place it on the green square",
+    "vlm_backend": "qwen3_5_2b",
+    "max_steps": 80,
+    "plugins": {
+      "auto_release": true,
+      "smooth": false,
+      "dagger": false,
+      "subgoal": false,
+      "proprioception": false,
+      "recovery": false,
+      "variable_step": false,
+      "view_select": false,
+      "mem_text": false,
+      "action_chunk": false,
+      "coords": false,
+      "mcq": false,
+      "deepplan": false,
+      "rotation": false,
+      "video_ref": false,
+      "affordance": false
+    },
+    "vlm": {
+      "base_url": "http://localhost:18431/v1",
+      "execution_token_swap": []
+    },
+    "vlm_backends": {
+      "qwen3_5_2b": {
+        "provider": "vllm",
+        "model": "qwen3_5_2b_showharness_ft",
+        "max_tokens": 256,
+        "reasoning_cot": false,
+        "execution_token_swap": [
+          "MV_LEFT",
+          "MV_RIGHT"
+        ],
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    "robot": {
+      "use_mock_robot": false,
+      "use_mock_cameras": false,
+      "settle_steps": 1,
+      "settle_dt_s": 0.0,
+      "gripper_settle_s": 6.0,
+      "gripper_min_settle_s": 0.3,
+      "motion_timeout_s": 15.0,
+      "begin_lift_m": 0.08,
+      "motion": {
+        "arm_deg_s": 10.0,
+        "gripper_deg_s": 40.0,
+        "close_jaw_deg": -14.0
+      },
+      "sim_world": {
+        "cube_xy": [
+          0.34,
+          0.06
+        ],
+        "target_xy": [
+          0.3,
+          -0.1
+        ]
+      }
+    },
+    "is_ego": true,
+    "motion_frame": "wrist",
+    "enable_z_floor": true,
+    "z_floor_m": 0.03,
+    "empty_width_m": 0.013,
+    "open_width_m": 0.06,
+    "gripper_close_threshold_m": 0.06,
+    "gripper_color": "",
+    "high_above_table_m": 0.15,
+    "coarse_step_m": 0.04,
+    "fine_step_m": 0.02,
+    "up_step_m": 0.02,
+    "action_chunk_step_num": 3,
+    "mem_text_len": 5
+  },
+  "primitives": {
+    "step_m": 0.02,
+    "yaw_step_rad": 0.15,
+    "atomic_primitives": {
+      "MV_FWD": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "MV_BACK": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "MV_LEFT": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "MV_RIGHT": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "MV_UP": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "MV_DOWN": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "ROTATE_CW": 1.0,
+      "ROTATE_CCW": -1.0
+    }
+  },
+  "mujoco": "3.16.0",
+  "numpy": "1.26.4",
+  "head": "ed957fb7a50f912e4cb16b363041d90857fb9fcd",
+  "sha256": {
+    "configs/robot_rebot_ft.yaml": "a8ade525994033b0d5fc62ec999a8b5b4a1fd208f193f908e2a29ee484c3413b",
+    "configs/primitives_rebot.yaml": "a7b0940db1c4c081cb8d279f967a8d0b1eccf78518591ff409cd048c502f1e77",
+    "train/data_preparation/rollouts_to_alpaca.py": "9acc54d3f66260bc13052a6712796f7353367122efe95d0065b820644d0be94e",
+    "prompts/v3/mvtoken_generator_lite.txt": "5de0806de321a8bcfd61b56b617a9ed67159a7b39d48eda0dccd36b3d310af37",
+    "scripts/rebot/generate_sim_demos.py": "21d605959aa34be6cb05ecf070d1762675037655e943f50e30b9b03608b31baf",
+    "scripts/rebot/oracle_rollout.py": "17c66ca8c2665fb8ab4b8f903aec95c25ad1e3f5d92074bded0640168c944426",
+    "core/launch.py": "9798ee7516e023d39a215ddb092fe8b0a064ab404798f39fff3a047f31d7f1ed",
+    "interpreters/rebot_atomic_controller.py": "8b535edbe26e15fe59b94206b3df8c1e4b4d9473b37669f4ef88c2e22cb6bb17",
+    "interpreters/real_atomic_controller.py": "daf1bc582b4db0f6c47773a86a76ee0afed5d19e94704f0c9dc5d7fdfb08119b",
+    "core/record/episode_logger.py": "dbb3987b1bf3f5f900e56ad87dcfcf278c8ba85763a88775ab3cadfdeefbbca4",
+    "core/rebot/__init__.py": "62e3c7510ef7a7ee5e8cba59d56925c6a7e78f674b70b1aec0b953c626d00100",
+    "core/rebot/cameras.py": "bf4ba25aa4f0f0f38b3fa96e06e5b1cdaebd5579e419259c046fbaecd6f8569a",
+    "core/rebot/kinematics.py": "cce63a23501ee4bd5ef98de48948ce2f5c9325756be59b5b66eab8b46b94318f",
+    "core/rebot/real_backend.py": "f1041da30111b0aa3fb5eb487c9a15434654e07106351f3791480ac62381e620",
+    "core/rebot/rebot_interface.py": "bf290a8bb9d7c4522cec3a86bb55b448ad0baa2bfe46dbced709414f75f91612",
+    "core/rebot/rebot_session.py": "a7e987f743a5308223413c4b0a275c4bd087ab824e5db5caaf9de99f84cf0bf5",
+    "core/rebot/sim_world.py": "ebf0723c0a7d9544e4a6e30c468e117a44325c6985c6380769c4066eb8a4aa1f",
+    "third_party/rebot_b601_dm/reBot_B601_DM.xml": "ab1d2e69b4ff75f45c6109aa810b0f5e4187f987115adeef84af6434dc02f3ee",
+    "third_party/rebot_b601_dm/scene.xml": "36c933a99001787e28ed9fb40c5a9e880548ed51876b4f6c74aa8b6251b65a22",
+    "third_party/rebot_b601_dm/FK_CORRECTION_PROVISIONAL_20261126.json": "bd31e943d67280e0db8f6b823bb246f96b231ee5c0a989a7d52454b3a6a333d2"
+  }
+}
