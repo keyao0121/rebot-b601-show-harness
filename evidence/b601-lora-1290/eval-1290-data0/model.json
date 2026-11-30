@@ -1,0 +1,9 @@
+{
+  "ready": true,
+  "gpu": 4,
+  "initial_free_mib": 32482,
+  "base": "Qwen/Qwen3.5-2B",
+  "adapter": "rebot_sim_full_20261127/checkpoint-1290",
+  "sha256": "47f7992b9e28958a515172fd24f5da2e3986fd07207f5cb51ac03ade076cabee",
+  "template_sha256": "6d965e5d7fd44b866b6f58faf8e90d3739fad131e7489e61dc74bf9111ed81eb"
+}

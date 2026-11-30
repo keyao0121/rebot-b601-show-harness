@@ -1,0 +1,18 @@
+{
+  "episode": "heldout-001",
+  "final_state": {
+    "cube_pos": [
+      0.3395694395364994,
+      0.014560795993516359,
+      0.0183
+    ],
+    "held": false
+  },
+  "final_width": 0.07407407407407406,
+  "held": true,
+  "log": "heldout-001/1130/task_0/17-00-09",
+  "reason": "success",
+  "released": true,
+  "steps": 29,
+  "success": true
+}

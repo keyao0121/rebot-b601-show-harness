@@ -1,0 +1,48 @@
+[
+  {
+    "episode": "default",
+    "steps": 27,
+    "success": true,
+    "grasp_steps": [
+      12
+    ],
+    "release_steps": [
+      26
+    ],
+    "last_token": "DONE",
+    "target_distance_mm": 3.83,
+    "video": "default/1130/task_0/16-54-40/rollout_success.mp4",
+    "video_sha256": "4a70fd0110312c471987c488deb80b9743789a25eefdc807162c6db8114a9630",
+    "correctly_delimited_actions": 27
+  },
+  {
+    "episode": "heldout-000",
+    "steps": 80,
+    "success": false,
+    "grasp_steps": [
+      9
+    ],
+    "release_steps": [],
+    "last_token": "MV_RIGHT",
+    "target_distance_mm": 339.59,
+    "video": "heldout-000/1130/task_0/16-57-31/rollout_failure.mp4",
+    "video_sha256": "984cfe24d78901bf7e215d4854c14f39400f2b0c2c54fece84720e660d080724",
+    "correctly_delimited_actions": 80
+  },
+  {
+    "episode": "heldout-001",
+    "steps": 29,
+    "success": true,
+    "grasp_steps": [
+      16
+    ],
+    "release_steps": [
+      28
+    ],
+    "last_token": "DONE",
+    "target_distance_mm": 10.2,
+    "video": "heldout-001/1130/task_0/17-00-09/rollout_success.mp4",
+    "video_sha256": "3560e0c5eb455007f7eccde69ebb094775d0d73ce03fb8a1070dc1273ff2f548",
+    "correctly_delimited_actions": 29
+  }
+]

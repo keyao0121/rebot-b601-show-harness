@@ -1,0 +1,18 @@
+{
+  "episode": "default",
+  "final_state": {
+    "cube_pos": [
+      0.29854001984292217,
+      -0.09645602993774029,
+      0.0183
+    ],
+    "held": false
+  },
+  "final_width": 0.07407407407407406,
+  "held": true,
+  "log": "default/1130/task_0/16-54-40",
+  "reason": "success",
+  "released": true,
+  "steps": 27,
+  "success": true
+}

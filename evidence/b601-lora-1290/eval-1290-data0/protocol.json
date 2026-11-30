@@ -1,0 +1,82 @@
+{
+  "episodes": [
+    {
+      "name": "default",
+      "cube_xy": [
+        0.34,
+        0.06
+      ],
+      "target_xy": [
+        0.3,
+        -0.1
+      ]
+    },
+    {
+      "name": "heldout-000",
+      "cube_xy": [
+        0.28971973562256703,
+        -0.05937406767188001
+      ],
+      "target_xy": [
+        0.3368534782223015,
+        0.12192825246526953
+      ]
+    },
+    {
+      "name": "heldout-001",
+      "cube_xy": [
+        0.3241306078207712,
+        0.15288189256494408
+      ],
+      "target_xy": [
+        0.3432039628834069,
+        0.005030375650621338
+      ]
+    }
+  ],
+  "cap": 80,
+  "task": "Pick up the blue cube and place it on the red square",
+  "renderer": "CGL accelerated",
+  "repo_head": "648641b32660ff82646828d8ab2060077df28da7",
+  "sim_config": "robot_rebot_sim_smoke.yaml",
+  "primitives": {
+    "step_m": 0.02,
+    "yaw_step_rad": 0.15,
+    "atomic_primitives": {
+      "MV_FWD": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "MV_BACK": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "MV_LEFT": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "MV_RIGHT": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "MV_UP": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "MV_DOWN": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "ROTATE_CW": 1.0,
+      "ROTATE_CCW": -1.0
+    }
+  },
+  "adapter": "rebot_sim_full_20261127/checkpoint-1290",
+  "success": "model DONE after observed hold and release, open jaw >=0.060m, cube detached inside target"
+}

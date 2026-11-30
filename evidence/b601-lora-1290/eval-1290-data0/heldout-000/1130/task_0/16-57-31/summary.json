@@ -1,0 +1,18 @@
+{
+  "episode": "heldout-000",
+  "final_state": {
+    "cube_pos": [
+      0.1918685433670553,
+      -0.18516088288661917,
+      0.05854750028386533
+    ],
+    "held": true
+  },
+  "final_width": 0.02,
+  "held": true,
+  "log": "heldout-000/1130/task_0/16-57-31",
+  "reason": "step_limit",
+  "released": false,
+  "steps": 80,
+  "success": false
+}
